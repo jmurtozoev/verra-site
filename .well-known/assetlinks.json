@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.thebukharian.kegelapp",
+      "sha256_cert_fingerprints": [
+        "01:58:93:8B:DF:6D:AC:D1:20:A3:B4:82:4E:3F:34:0B:72:D3:44:A9:CF:70:CB:46:28:FF:A4:AB:27:C5:82:31",
+        "D8:FB:8A:AB:0F:5E:85:A8:5F:22:DF:A1:00:BB:4D:78:CB:1D:21:54:98:1D:A3:0E:D4:A1:45:8F:7C:77:FD:31"
+      ]
+    }
+  }
+]

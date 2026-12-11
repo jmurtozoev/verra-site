@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["74H75R2Z8Q.com.thebukharian.kegelapp"],
+        "components": [ { "/": "/r/*", "comment": "Referral links" } ]
+      }
+    ]
+  }
+}
