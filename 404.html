@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verra — приглашение</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/site.css"></head><body><div class="wrap">
+<header><a class="logo" href="/">VERRA</a></header>
+<div class="box" id="ref" hidden><h2>Вас пригласили в Verra</h2><p class="muted">Ваш код приглашения:</p><div class="code" id="code"></div>
+<a class="btn" id="go" href="#">Установить Verra</a><button class="btn ghost" id="copy">Скопировать код</button>
+<p class="muted" id="hint">После установки введите код в приложении: «Профиль» → «Код приглашения».</p></div>
+<div class="box" id="nf" hidden><h2>Страница не найдена</h2><a class="btn" href="/">На главную</a></div>
+</div><script>
+(function(){
+  var PLAY="https://play.google.com/store/apps/details?id=com.thebukharian.kegelapp";
+  var APPSTORE="https://apps.apple.com/app/id6810680598";
+  var RELEASED=false; // flip to true once both stores are public
+  var m=location.pathname.match(/^\/r\/([A-Za-z0-9]{3,20})\/?$/);
+  if(!m){document.getElementById("nf").hidden=false;return;}
+  var code=m[1].toUpperCase(); document.getElementById("ref").hidden=false; document.getElementById("code").textContent=code;
+  document.title="Verra — код "+code;
+  var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&"ontouchend" in document), android=/Android/.test(ua);
+  var go=document.getElementById("go");
+  function copy(){var ok=function(){document.getElementById("copy").textContent="Код скопирован ✓";};
+    if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(code).then(ok,function(){});} }
+  if(!RELEASED){go.textContent="Скоро в App Store и Google Play"; go.classList.add("ghost"); go.removeAttribute("href");}
+  else if(android){go.href=PLAY+"&referrer="+encodeURIComponent("ref="+code);}
+  else if(ios&&APPSTORE){go.href=APPSTORE; go.addEventListener("click",function(){copy();});}
+  else if(ios){go.textContent="Скоро в App Store"; go.classList.add("ghost"); go.removeAttribute("href");}
+  else {go.href=PLAY;}
+  document.getElementById("copy").addEventListener("click",copy);
+})();
+</script></body></html>
